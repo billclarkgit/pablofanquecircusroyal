@@ -229,3 +229,7 @@ header{max-width:1440px;padding-block:10px}.hero.brand-banner{padding-block:14px
 .music-grid .player>.controls{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
 
 .act-music-row{row-gap:10px}.act-transport{grid-column:1/-1;background:#0d0c0d;border:1px solid #55452f;padding:14px 18px;min-width:0}.act-transport .controls{margin:0;padding:0;border:0}.act-transport .seek{width:100%}.act-transport .status{margin-bottom:0}
+
+/* Each act is a self-contained framed programme, including its transport. */
+#music-players{gap:32px}.act-music-row{border:1px solid var(--gold);border-top:3px double var(--gold);padding:16px;background:#211b1e;box-shadow:0 8px 24px #0005;column-gap:16px;row-gap:12px}.act-music-row .player,.act-music-row .act{border-color:#55452f;box-shadow:none}.act-transport{border-color:#695334;background:#100e10}.act-music-row+.act-music-row{position:relative}.act-music-row+.act-music-row::before{content:'✦';position:absolute;top:-29px;left:50%;transform:translateX(-50%);color:var(--gold);font-size:15px;line-height:24px;pointer-events:none}
+@media(max-width:760px){#music-players{gap:28px}.act-music-row{padding:10px;row-gap:10px}.act-music-row+.act-music-row::before{top:-26px}}
