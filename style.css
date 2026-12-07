@@ -187,3 +187,13 @@ nav a[aria-current="page"]{color:var(--gold);text-decoration:underline;text-unde
 .act-story-layout{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:32px}
 .act-art-link,.act-heading-art{max-width:700px;width:100%;height:auto}
 @media(max-width:760px){.act-story-layout{grid-template-columns:1fr;gap:22px}.act-art-link{width:min(100%,600px);justify-self:center}.act-heading-art{width:100%;max-width:600px}}
+
+/* Music-first programme: one act per row. */
+.music-grid{display:grid;grid-template-columns:minmax(0,1fr);max-width:none;gap:32px}
+.act-music-row{display:grid;grid-template-columns:minmax(280px, .85fr) minmax(0,1.65fr);gap:36px;align-items:start;border-top:1px solid var(--line);padding-top:28px}
+.act-music-row .act{width:100%;max-width:none;padding:0;margin:0;border:0;min-width:0}
+.act-music-row .act-story-layout{grid-template-columns:minmax(0,1fr);gap:20px}
+.act-music-row .act-art-link{justify-self:center;width:100%;max-width:700px}
+.act-music-row .act-heading-art{max-width:700px}
+.act-music-row .player{position:relative}
+@media(max-width:760px){.act-music-row{grid-template-columns:minmax(0,1fr);gap:24px}.act-music-row .act-art-link{max-width:600px}}
