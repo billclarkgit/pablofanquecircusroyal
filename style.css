@@ -211,3 +211,6 @@ nav a[aria-current="page"]{color:var(--gold);text-decoration:underline;text-unde
 .act-lyric-view .song-lyrics h4{column-span:all}
 .act-lyric-view .lyric-stanza{break-inside:avoid;page-break-inside:avoid}
 @media(max-width:1050px){.act-lyric-view .song-lyrics{column-count:1}}
+
+/* More readable music-player typography. */
+.music-grid .album-info h3{font-size:24px}.music-grid .album-info p{font-size:14px}.music-grid .album-info .eyebrow{font-size:11px}.music-grid .track-copy strong{font-size:17px;line-height:1.5}.music-grid .select-track>span:first-child{font-size:13px}.music-grid .track-meta,.music-grid .track-meta>span{font-size:12px}.music-grid .now{font-size:16px}.music-grid .now small,.music-grid .time,.music-grid .status{font-size:13px}.music-grid .track-line,.music-grid .select-track{min-height:60px}
