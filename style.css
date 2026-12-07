@@ -214,3 +214,7 @@ nav a[aria-current="page"]{color:var(--gold);text-decoration:underline;text-unde
 
 /* More readable music-player typography. */
 .music-grid .album-info h3{font-size:24px}.music-grid .album-info p{font-size:14px}.music-grid .album-info .eyebrow{font-size:11px}.music-grid .track-copy strong{font-size:17px;line-height:1.5}.music-grid .select-track>span:first-child{font-size:13px}.music-grid .track-meta,.music-grid .track-meta>span{font-size:12px}.music-grid .now{font-size:16px}.music-grid .now small,.music-grid .time,.music-grid .status{font-size:13px}.music-grid .track-line,.music-grid .select-track{min-height:60px}
+
+/* Align concept prose with the full programme width. */
+.concept-section{max-width:1440px;padding-inline:4%}.concept-copy{max-width:none;width:100%}
+@media(max-width:600px){.concept-section{padding-inline:5%}}
