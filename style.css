@@ -182,3 +182,8 @@ nav a[aria-current="page"]{color:var(--gold);text-decoration:underline;text-unde
 .music-grid .track-copy strong,
 .music-grid .song-description p,
 .music-grid .lyric-stanza p{font-family:Georgia,serif;font-size:14px;font-weight:400;font-style:normal;line-height:1.75}
+
+/* Double the act artwork size, within available screen width. */
+.act-story-layout{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:32px}
+.act-art-link,.act-heading-art{max-width:700px;width:100%;height:auto}
+@media(max-width:760px){.act-story-layout{grid-template-columns:1fr;gap:22px}.act-art-link{width:min(100%,600px);justify-self:center}.act-heading-art{width:100%;max-width:600px}}
