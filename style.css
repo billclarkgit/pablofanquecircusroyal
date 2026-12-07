@@ -227,3 +227,5 @@ header{max-width:1440px;padding-block:10px}.hero.brand-banner{padding-block:14px
 .act-music-row .act-heading{display:none}.act-music-row .act>.lead{margin-top:0}
 
 .music-grid .player>.controls{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+
+.act-music-row{row-gap:10px}.act-transport{grid-column:1/-1;background:#0d0c0d;border:1px solid #55452f;padding:14px 18px;min-width:0}.act-transport .controls{margin:0;padding:0;border:0}.act-transport .seek{width:100%}.act-transport .status{margin-bottom:0}
