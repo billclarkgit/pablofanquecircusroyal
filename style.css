@@ -199,3 +199,9 @@ nav a[aria-current="page"]{color:var(--gold);text-decoration:underline;text-unde
 @media(max-width:760px){.act-music-row{grid-template-columns:minmax(0,1fr);gap:24px}.act-music-row .act-art-link{max-width:600px}}
 
 .act-music-row [hidden]{display:none!important}.act-lyric-view h2{color:var(--gold);margin:0 0 14px}.back-to-act{background:transparent;border:1px solid var(--line);color:var(--gold);padding:7px 14px;cursor:pointer;margin-bottom:22px}.act-lyric-view .lyric-stanza p{font-size:17px;line-height:1.75}.act-lyric-view .song-lyrics h4{color:var(--gold);font-weight:normal}.act-lyric-view .lyric-stanza h5{font-size:14px}
+
+/* Artwork belongs in the music player only. */
+.act-music-row .act-art-link{display:none}
+.music-grid .album-info img{width:120px;height:120px;flex-shrink:0;object-fit:contain}
+.music-grid .album-info{min-height:120px}
+@media(max-width:380px){.music-grid .album-info{flex-wrap:wrap}}
