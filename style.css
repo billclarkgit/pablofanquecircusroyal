@@ -225,3 +225,5 @@ header{max-width:1440px;padding-block:10px}.hero.brand-banner{padding-block:14px
 
 /* Keep act titles in the music player; the narrative starts with its opening line. */
 .act-music-row .act-heading{display:none}.act-music-row .act>.lead{margin-top:0}
+
+.music-grid .player>.controls{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
