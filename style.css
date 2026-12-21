@@ -240,7 +240,7 @@ header{max-width:1440px;padding-block:10px}.hero.brand-banner{padding-block:14px
   grid-column:1 / -1;
   min-width:0;
   display:grid;
-  grid-template-columns:minmax(0, 42fr) minmax(0, 58fr);
+  grid-template-columns:minmax(0, 21fr) minmax(0, 79fr);
   align-items:center;
   gap:clamp(24px,4vw,56px);
   padding:clamp(16px,2.5vw,36px);
@@ -251,7 +251,7 @@ header{max-width:1440px;padding-block:10px}.hero.brand-banner{padding-block:14px
   display:block;
   width:100%;
   height:auto;
-  max-width:520px;
+  max-width:260px;
   justify-self:center;
   object-fit:contain;
   border:1px solid #9f824f;
@@ -284,9 +284,20 @@ header{max-width:1440px;padding-block:10px}.hero.brand-banner{padding-block:14px
 .act-music-row .narrative p:last-child{margin-bottom:0}
 @media(max-width:760px){
   .act-music-row > .act-banner{grid-template-columns:minmax(0,1fr);gap:20px;padding:18px}
-  .act-banner-art{max-width:440px}
+  .act-banner-art{width:50%;max-width:220px}
   .act-banner-copy{text-align:center;padding-block:0 5px}
   .act-banner-copy .eyebrow{margin-bottom:8px;font-size:12px;letter-spacing:3px}
   .act-banner-copy h3{font-size:clamp(32px,7vw,48px);margin-bottom:12px}
   .act-banner-lead{margin-inline:auto;font-size:17px}
 }
+
+/* The fictional Maxwell Pepper appendix is separate from the album concept. */
+.max-pepper-section{max-width:1440px;margin:auto;padding:30px 4% 38px;border-top:1px solid var(--line)}
+.max-pepper-section>.eyebrow{text-align:center;margin:0}
+.max-pepper-section>h2{text-align:center;font-size:clamp(30px,3vw,36px);line-height:1.2;margin:7px 0 24px}
+.max-pepper-copy{max-width:880px;margin:auto;color:var(--muted);font-size:16px;line-height:1.65}
+.max-pepper-copy h3{color:var(--gold);font-weight:normal;font-size:clamp(21px,2.2vw,27px);line-height:1.3;margin:0 0 16px}
+.max-pepper-copy p{margin:0 0 14px}
+.max-pepper-copy p:last-child{margin-bottom:0}
+.max-pepper-copy em{color:var(--ivory)}
+@media(max-width:600px){.max-pepper-section{padding-inline:5%}header{gap:10px}nav{flex-wrap:wrap;justify-content:flex-end;gap:7px 12px}}
