@@ -105,3 +105,12 @@ header nav a[aria-current=page]{color:var(--accent)}
 .play::before{position:absolute;left:50%;top:50%;width:12px;height:14px;border:0;background:#080b0e;clip-path:polygon(0 0,100% 50%,0 100%);transform:translate(-40%,-50%)}
 .play[aria-pressed="true"]::before{width:10px;height:12px;clip-path:none;transform:translate(-50%,-50%);background:linear-gradient(to right,#080b0e 0 3px,transparent 3px 7px,#080b0e 7px 10px)}
 .album-cover-caption{box-sizing:border-box;letter-spacing:.284em!important;-webkit-text-size-adjust:none;text-size-adjust:none;overflow:hidden}
+
+/* Play the Act from its first track. */
+.cover-play{position:absolute;right:7%;bottom:17%;z-index:4;width:clamp(32px,24%,56px);aspect-ratio:1;border:0;border-radius:50%;background:#1ed760;box-shadow:0 3px 10px #0009;appearance:none;-webkit-appearance:none;padding:0;cursor:pointer}
+.cover-play::before{content:"";position:absolute;left:52%;top:50%;width:25%;height:32%;background:#080b0e;clip-path:polygon(0 0,100% 50%,0 100%);transform:translate(-50%,-50%)}
+.cover-play:hover:not(:disabled){background:#28e568;transform:scale(1.04)}
+.cover-play:focus-visible{outline:2px solid white;outline-offset:2px}
+.cover-play:disabled{background:#1ed76080;cursor:not-allowed;box-shadow:none}
+
+.cover-play-notice{font-size:12px;color:var(--muted);margin:8px 0 0}.cover-play-notice[hidden]{display:none}
