@@ -3,8 +3,15 @@
 const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n};
 const fmt=s=>Number.isFinite(s)?`${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,'0')}`:'--:--';
 const players=[];
+const musicRoot=document.getElementById('music-players');
+const actShelf=el('nav','act-shelf');actShelf.setAttribute('aria-label','Browse the Acts');
+const shelfHeading=el('h3','act-shelf-heading','The Acts');
+const shelfGrid=el('div','act-shelf-grid');actShelf.append(shelfHeading,shelfGrid);musicRoot.append(actShelf);
 const recordingDate=value=>{if(!value)return '—';const d=new Date(value+'T12:00:00Z');return Number.isNaN(d.getTime())?'—':d.toLocaleDateString('en-US',{year:'numeric',month:'short',day:'numeric',timeZone:'UTC'})};
 window.ALBUM.forEach(act=>{
+ const tile=el('a','act-tile');tile.href=`#music-act-${act.number}`;tile.setAttribute('aria-label',`Act ${act.roman}: ${act.title}`);
+ const tileArt=el('img','act-tile-art');tileArt.src=`assets/act-${act.number}-cover-large.png`;tileArt.alt='';tileArt.width=150;tileArt.height=150;tileArt.loading=act.number>1?'lazy':'eager';tileArt.decoding='async';
+ const tileCopy=el('span','act-tile-copy'),tileLabel=el('span','act-tile-label',`ACT ${act.roman}`),tileTitle=el('strong','',act.title),tileCount=el('span','act-tile-count',`${act.tracks.length} songs`);tileCopy.append(tileLabel,tileTitle,tileCount);tile.append(tileArt,tileCopy);shelfGrid.append(tile);
  const section=el('section','act');section.id=`act-${act.number}`;
  const layout=el('div','act-story-layout'),narrative=el('div','narrative');act.narrative.forEach(p=>narrative.append(el('p','',p)));
  const panel=el('div','player');panel.setAttribute('aria-label',`Act ${act.roman} audio player`);
