@@ -1,0 +1,111 @@
+(() => {
+'use strict';
+const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n};
+const fmt=s=>Number.isFinite(s)?`${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,'0')}`:'--:--';
+const players=[];const actPanels=[];
+const musicRoot=document.getElementById('music-players');
+const paneDividers=[];
+const splitMin=34,splitMax=72,splitDefault=60;
+const clampSplit=value=>Math.max(splitMin,Math.min(splitMax,value));
+let splitPercent=splitDefault;
+try{const saved=localStorage.getItem('pfcr-pane-width');if(saved!==null&&Number.isFinite(Number(saved)))splitPercent=clampSplit(Number(saved))}catch{}
+function setPaneSplit(value,save=false){
+ splitPercent=clampSplit(value);
+ for(const {pair,divider} of paneDividers){
+  pair.style.setProperty('--left-pane',splitPercent.toFixed(2)+'%');
+  divider.setAttribute('aria-valuenow',String(Math.round(splitPercent)));
+  divider.setAttribute('aria-valuetext',Math.round(splitPercent)+'% left panel width');
+ }
+ if(save){try{localStorage.setItem('pfcr-pane-width',String(splitPercent))}catch{}}
+}
+function attachPaneDivider(pair,rightPanelId){
+ const divider=el('div','pane-divider');
+ divider.tabIndex=0;
+ divider.setAttribute('role','separator');
+ divider.setAttribute('aria-orientation','vertical');
+ divider.setAttribute('aria-label','Resize track list and description panels');
+ divider.setAttribute('aria-controls',rightPanelId);
+ divider.setAttribute('aria-valuemin',String(splitMin));
+ divider.setAttribute('aria-valuemax',String(splitMax));
+ divider.title='Drag to resize panels. Double-click to reset. Arrow keys also work.';
+ paneDividers.push({pair,divider});
+ setPaneSplit(splitPercent);
+ let pointer=null;
+ function change(event){
+  const box=pair.getBoundingClientRect();
+  if(box.width>0)setPaneSplit((event.clientX-box.left-pair.clientLeft-divider.offsetWidth/2)/pair.clientWidth*100);
+ }
+ function stop(){
+  if(pointer===null)return;
+  pointer=null;
+  divider.classList.remove('dragging');
+  document.body.classList.remove('resizing-panes');
+  setPaneSplit(splitPercent,true);
+ }
+ divider.addEventListener('pointerdown',event=>{
+  if(!event.isPrimary||event.button!==0)return;
+  event.preventDefault();
+  divider.focus({preventScroll:true});
+  pointer=event.pointerId;
+  divider.setPointerCapture(pointer);
+  divider.classList.add('dragging');
+  document.body.classList.add('resizing-panes');
+  change(event);
+ });
+ divider.addEventListener('pointermove',event=>{if(pointer===event.pointerId)change(event)});
+ divider.addEventListener('pointerup',event=>{if(pointer===event.pointerId){change(event);stop()}});
+ divider.addEventListener('pointercancel',stop);
+ divider.addEventListener('lostpointercapture',stop);
+ divider.addEventListener('dblclick',()=>setPaneSplit(splitDefault,true));
+ divider.addEventListener('keydown',event=>{
+  let next;
+  if(event.key==='ArrowLeft')next=splitPercent-3;
+  else if(event.key==='ArrowRight')next=splitPercent+3;
+  else if(event.key==='Home')next=splitMin;
+  else if(event.key==='End')next=splitMax;
+  else if(event.key==='Enter')next=splitDefault;
+  else return;
+  event.preventDefault();setPaneSplit(next,true);
+ });
+ return divider;
+}
+
+const actShelf=el('nav','act-shelf');actShelf.setAttribute('aria-label','Browse the Acts');
+const shelfGrid=el('div','act-shelf-grid');actShelf.append(shelfGrid);musicRoot.append(actShelf);
+const recordingDate=value=>{if(!value)return '—';const d=new Date(value+'T12:00:00Z');return Number.isNaN(d.getTime())?'—':d.toLocaleDateString('en-US',{year:'numeric',month:'short',day:'numeric',timeZone:'UTC'})};
+function coverWithTape(image,comingSoon,kind){
+ if(!comingSoon)return image;
+ const wrap=el('span','unreleased-cover '+kind+'-cover-wrap');
+ const tape=el('span','coming-soon-tape');tape.append(el('span','','COMING'),el('span','','SOON'));
+ wrap.append(image,tape);return wrap;
+}
+window.ALBUM.forEach(act=>{
+ const comingSoon=act.number===2||act.number===3;
+ const tile=el('a','act-tile');tile.href=`#music-act-${act.number}`;tile.setAttribute('aria-label',`Act ${act.roman}: ${act.title}${comingSoon?', coming soon':''}`);tile.setAttribute('aria-current',act.number===1?'true':'false');if(act.number===1)tile.classList.add('selected');tile.onclick=event=>{event.preventDefault();if(comingSoon)players.forEach(audio=>audio.pause());actPanels.forEach(({pair,link})=>{const active=link===tile;pair.hidden=!active;link.classList.toggle('selected',active);link.setAttribute('aria-current',active?'true':'false')});const activePair=actPanels.find(({link})=>link===tile)?.pair;activePair?.scrollIntoView({behavior:'smooth',block:'start'});};
+ const tileArt=el('img','act-tile-art');tileArt.src=`black-big-top/act-${act.number}.jpg`;tileArt.alt='';tileArt.width=150;tileArt.height=150;tileArt.loading=act.number>1?'lazy':'eager';tileArt.decoding='async';
+ const tileCopy=el('span','act-tile-copy'),tileLabel=el('span','act-tile-label',`ACT ${act.roman}`),tileTitle=el('strong','',act.title),tileCount=el('span','act-tile-count',`${act.tracks.length} songs`);tileCopy.append(tileLabel,tileTitle,tileCount);tile.append(coverWithTape(tileArt,comingSoon,'tile'),tileCopy);shelfGrid.append(tile);
+ const section=el('section','act');section.id=`act-${act.number}`;
+ const layout=el('div','act-story-layout'),narrative=el('div','narrative');act.narrative.forEach(p=>narrative.append(el('p','',p)));
+ const panel=el('div','player');panel.setAttribute('aria-label',`Act ${act.roman} audio player`);
+ const info=el('div','act-banner'),img=el('img','act-banner-art');img.src=`black-big-top/act-${act.number}.jpg`;img.alt=`Circus Royal — Act ${act.roman} album cover`;img.width=act.number===2?1190:1210;img.height=act.number===2?1322:1300;img.decoding='async';if(act.number>1)img.loading='lazy';const meta=el('div','act-banner-copy'),actLabel=el('p','eyebrow',`Act ${act.roman}`),actTitle=el('h3','',act.title);actLabel.id=`act-${act.number}-label`;actTitle.id=`act-${act.number}-title`;meta.append(actLabel,actTitle,el('p','act-banner-lead',act.lead));info.append(coverWithTape(img,comingSoon,'banner'),meta);
+ const audio=document.createElement('audio');audio.preload='none';
+ const controls=el('div','controls'),play=el('button','play','▶'),now=el('div','now'),current=el('div'),count=el('small'),prev=el('button','prev','⏮'),next=el('button','next','⏭');play.type=prev.type=next.type='button';play.setAttribute('aria-label','Play recording');play.setAttribute('aria-pressed','false');prev.setAttribute('aria-label','Previous track');next.setAttribute('aria-label','Next track');now.append(current,count);controls.append(play,now,prev,next);
+ const seek=el('input','seek');seek.type='range';seek.min=0;seek.max=100;seek.step=.1;seek.value=0;seek.disabled=true;seek.setAttribute('aria-label',`Seek within Act ${act.roman} recording`);
+ const times=el('div','time'),elapsed=el('span','','0:00'),duration=el('span','','--:--');times.append(elapsed,duration);
+ const status=el('p','status','Recordings will be available when audio files are added.');status.setAttribute('role','status');
+ const tableHeader=el('div','track-table-head');['#','Title','Recording','Length',''].forEach((label,i)=>tableHeader.append(el('span',`track-head-col track-head-${['index','title','recording','length','action'][i]}`,label)));const list=el('ol','tracks'),rows=[];let selected=0;const lyricView=el('div','act-lyric-view');lyricView.hidden=true;lyricView.setAttribute('aria-label',comingSoon?'Track description':'Track description and lyrics');function showDetails(i,includeLyrics=false){const track=act.tracks[i];layout.hidden=true;const title=el('h2','',track.title),copy=el('p','detail-description',track.description),parts=[el('p','eyebrow',`Act ${act.roman} · Track ${i+1}`),title,copy];const hasLyrics=includeLyrics&&!comingSoon;lyricView.classList.toggle('has-lyrics',hasLyrics);if(hasLyrics){const lyricsScroll=el('div','lyrics-scroll');lyricsScroll.tabIndex=0;lyricsScroll.setAttribute('role','region');lyricsScroll.setAttribute('aria-label','Scrollable song lyrics');lyricsScroll.append(rows[i].description.querySelector('.song-lyrics').cloneNode(true));parts.push(lyricsScroll)}lyricView.replaceChildren(...parts);lyricView.hidden=false;}
+ act.tracks.forEach((track,i)=>{const row=el('li'),line=el('div','track-line'),button=el('button','select-track'),description=el('div','inline-track-story song-notes');button.type='button';
+ const story=el('div','song-description');story.append(el('p','',track.description));description.append(story);
+ if(!comingSoon){const lyricPanel=el('div','song-lyrics');lyricPanel.append(el('h4','',track.instrumental?'Instrumental':'Lyrics'));
+ if(track.instrumental){lyricPanel.append(el('p','instrumental-note','An instrumental performance — no sung lyrics.'))}
+ else if(track.lyrics&&track.lyrics.length){track.lyrics.forEach(verse=>{const stanza=el('section','lyric-stanza');if(verse.label)stanza.append(el('h5','',verse.label));stanza.append(el('p','',verse.lines.join('\n')));lyricPanel.append(stanza)})}
+ else{lyricPanel.append(el('p','','Lyrics will be added soon.'))}
+ description.append(lyricPanel);}description.id=`act-${act.number}-track-${i+1}-description`;description.hidden=true;button.setAttribute('aria-expanded','false');button.setAttribute('aria-controls',comingSoon?section.id:description.id);if(comingSoon)button.removeAttribute('aria-expanded');const trackCopy=el('span','track-copy'),trackMeta=el('span','track-meta'),trackLength=el('span','track-length',fmt(track.duration));trackMeta.append(trackLength,el('span','recording-date',track.recordingStatus||`Recorded ${recordingDate(track.recorded)}`));trackCopy.append(el('strong','',track.title),trackMeta);button.append(el('span','',String(i+1).padStart(2,'0')),trackCopy,el('span','track-chevron','⌄'));button.onclick=()=>{if(comingSoon){choose(i);return}if(i!==selected){choose(i);start()}else if(audio.paused){start()}else{showDetails(i,true)}description.hidden=true;button.setAttribute('aria-expanded','false')};line.append(button);if(track.download&&!comingSoon){const link=el('a','download','↓ Download');link.href=track.file;link.download='';line.append(link)}row.append(line,description);list.append(row);rows.push({row,button,description,trackLength})});
+ function choose(i,expand=true){audio.pause();selected=(i+act.tracks.length)%act.tracks.length;if(!comingSoon)audio.src=act.tracks[selected].file;current.textContent=act.tracks[selected].title;count.textContent=`Track ${selected+1} of ${act.tracks.length}`;rows.forEach(({row,button,description},j)=>{description.hidden=true;if(!comingSoon)button.setAttribute('aria-expanded','false');row.classList.toggle('active',j===selected);button.setAttribute('aria-current',j===selected?'true':'false')});if(expand)showDetails(selected,false);seek.value=0;seek.disabled=true;elapsed.textContent='0:00';duration.textContent='--:--';status.textContent=comingSoon?'Coming soon. Select any song to read its description.':act.tracks[selected].available?'Recording ready. Select play to listen.':'Recording not yet added.'}
+ async function start(){if(comingSoon)return;players.forEach(other=>{if(other!==audio)other.pause()});status.textContent='Loading recording…';try{await audio.play();status.textContent='Now playing.'}catch(e){status.textContent=e.name==='NotAllowedError'?'Select play to begin listening.':'Recording not yet available. Please try another track.'}}
+ if(comingSoon){play.disabled=prev.disabled=next.disabled=true;play.setAttribute('aria-label','Recording coming soon')}play.onclick=()=>audio.paused?start():audio.pause();prev.onclick=()=>{choose(selected-1);start()};next.onclick=()=>{choose(selected+1);start()};
+
+ audio.onplay=()=>{showDetails(selected,true);play.textContent='Ⅱ';play.setAttribute('aria-label','Pause recording');play.setAttribute('aria-pressed','true')};audio.onpause=()=>{play.textContent='▶';play.setAttribute('aria-label','Play recording');play.setAttribute('aria-pressed','false');if(!audio.error&&!comingSoon)status.textContent='Paused.'};audio.onloadedmetadata=()=>{duration.textContent=fmt(audio.duration);if(Number.isFinite(audio.duration)){act.tracks[selected].duration=audio.duration;rows[selected].trackLength.textContent=fmt(audio.duration)}seek.disabled=!Number.isFinite(audio.duration)};audio.ontimeupdate=()=>{elapsed.textContent=fmt(audio.currentTime);if(Number.isFinite(audio.duration)&&audio.duration>0)seek.value=audio.currentTime/audio.duration*100};seek.oninput=()=>{if(Number.isFinite(audio.duration))audio.currentTime=Number(seek.value)/100*audio.duration};audio.onerror=()=>{status.textContent='Recording not yet available. Please try another track.';seek.disabled=true};audio.onended=()=>{if(selected<act.tracks.length-1){choose(selected+1);start()}else{status.textContent='End of this act.';play.textContent='▶'}};
+ players.push(audio);panel.append(tableHeader,list);const transport=el('div',comingSoon?'act-transport unreleased-transport':'act-transport');transport.append(controls,seek,times,status,audio);layout.append(narrative);section.append(layout,lyricView);panel.id=`music-act-${act.number}`;const pair=el('section','act-music-row');pair.id=`act-workspace-${act.number}`;pair.hidden=act.number!==1;pair.setAttribute('aria-labelledby',`${actLabel.id} ${actTitle.id}`);pair.append(info,panel,section,attachPaneDivider(pair,section.id),transport);actPanels.push({pair,link:tile});document.getElementById('music-players').append(pair);choose(comingSoon?0:Math.max(0,act.tracks.findIndex(track=>track.available)),false);showDetails(selected,false);
+});
+})();
