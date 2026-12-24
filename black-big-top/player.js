@@ -79,6 +79,26 @@ function coverWithTape(image,comingSoon,kind){
  const tape=el('span','coming-soon-tape');tape.textContent='Positively Coming!';
  wrap.append(image,tape);return wrap;
 }
+// Add platform URLs to each Act's platformLinks object when releases are live.
+const platformSpecs=[
+ {key:'spotify',name:'Spotify',color:'#1ed760',svg:'<circle cx="12" cy="12" r="11" fill="currentColor"/><g fill="none" stroke="#101419" stroke-linecap="round"><path d="M5.8 9.1c4.4-1.4 9.2-.9 13 1.3" stroke-width="2"/><path d="M6.7 12.4c3.7-1.1 7.7-.7 10.9 1.1" stroke-width="1.7"/><path d="M7.6 15.5c3-.8 6.2-.5 8.9 1" stroke-width="1.5"/></g>'},
+ {key:'youtubeMusic',name:'YouTube Music',color:'#ff3347',svg:'<circle cx="12" cy="12" r="11" fill="currentColor"/><circle cx="12" cy="12" r="7" fill="none" stroke="#fff" stroke-width="1.5"/><path d="M10 8.2v7.6l6-3.8z" fill="#fff"/>'},
+ {key:'appleMusic',name:'Apple Music',color:'#fa4564',svg:'<rect x="1" y="1" width="22" height="22" rx="5" fill="currentColor"/><path d="M10 7.5l9-2v10.2c0 1.7-1.8 2.8-3.4 2.8-1.6 0-2.5-.9-2.5-2.1 0-1.6 1.6-2.8 3.4-2.8.4 0 .8 0 1.1.2V8.7l-6 1.4v7.1c0 1.7-1.8 2.8-3.4 2.8-1.5 0-2.5-.9-2.5-2.1 0-1.6 1.6-2.8 3.4-2.8.3 0 .6 0 .9.1z" fill="#fff"/>'}
+];
+function platformBar(act){
+ const bar=el('div','platform-bar');bar.setAttribute('aria-label','Music platforms');
+ bar.append(el('span','platform-label','Listen on'));
+ platformSpecs.forEach(({key,name,color,svg})=>{
+  const url=act.platformLinks?.[key];let href=null;
+  if(url){try{const parsed=new URL(url);if(parsed.protocol==='https:')href=parsed.href}catch{}}
+  const item=el(href?'a':'span','platform-icon');item.style.color=color;
+  item.title=href?name:name+' · Link coming soon';
+  if(href){item.href=href;item.target='_blank';item.rel='noopener noreferrer';item.setAttribute('aria-label',name+' (opens in a new tab)')}
+  else{item.setAttribute('role','img');item.setAttribute('aria-label',name+' · Link coming soon')}
+  item.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">'+svg+'</svg>';bar.append(item);
+ });
+ return bar;
+}
 window.ALBUM.forEach(act=>{
  const comingSoon=(act.number===2||act.number===3)&&!act.tracks.some(track=>track.available);
  const tile=el('a','act-tile');tile.href=`#music-act-${act.number}`;tile.setAttribute('aria-label',`Act ${act.roman}: ${act.title}${comingSoon?', Positively Coming!':''}`);tile.setAttribute('aria-current',act.number===1?'true':'false');if(act.number===1)tile.classList.add('selected');tile.onclick=event=>{event.preventDefault();if(comingSoon)players.forEach(audio=>audio.pause());actPanels.forEach(({pair,link})=>{const active=link===tile;pair.hidden=!active;link.classList.toggle('selected',active);link.setAttribute('aria-current',active?'true':'false')});const activePair=actPanels.find(({link})=>link===tile)?.pair;activePair?.scrollIntoView({behavior:'smooth',block:'start'});};
