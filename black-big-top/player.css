@@ -99,3 +99,9 @@ header nav a[aria-current=page]{color:var(--accent)}
 .play[aria-pressed="true"]::before{width:10px;height:12px;border:0;transform:none;background:linear-gradient(to right,#080b0e 0 3px,transparent 3px 7px,#080b0e 7px 10px)}
 .play:hover:not(:disabled){background:#28e568}
 @media(max-width:760px){.play{width:36px;height:36px}}
+
+/* Center a geometric play icon independently of native button text layout. */
+.play{position:relative;appearance:none;-webkit-appearance:none;display:block;line-height:0}
+.play::before{position:absolute;left:50%;top:50%;width:12px;height:14px;border:0;background:#080b0e;clip-path:polygon(0 0,100% 50%,0 100%);transform:translate(-40%,-50%)}
+.play[aria-pressed="true"]::before{width:10px;height:12px;clip-path:none;transform:translate(-50%,-50%);background:linear-gradient(to right,#080b0e 0 3px,transparent 3px 7px,#080b0e 7px 10px)}
+.album-cover-caption{box-sizing:border-box;letter-spacing:.284em!important;-webkit-text-size-adjust:none;text-size-adjust:none;overflow:hidden}
