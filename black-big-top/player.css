@@ -82,3 +82,9 @@ header nav a[aria-current=page]{color:var(--accent)}
 
 /* Shared typography for the Act labels and artwork captions. */
 .eyebrow,.act-tile-label,.album-cover-caption{font-family:Arial,Helvetica,sans-serif;font-style:normal;font-weight:400;letter-spacing:.19em;text-transform:uppercase;color:var(--accent)}
+
+/* The cover caption uses the same regular-weight type and tracking as the Act label. */
+.act-tile-label,.album-cover-caption{font-family:Arial,Helvetica,sans-serif;font-style:normal;font-weight:400;letter-spacing:.19em;font-kerning:normal;font-synthesis:none;text-transform:uppercase;color:var(--accent);text-shadow:none;-webkit-text-stroke:0}
+.album-cover-caption{font-size:min(14px,calc(92cqw / var(--caption-units,13)));line-height:1.3}
+.coming-soon-tape{font-weight:500;letter-spacing:.04em;font-size:11px;white-space:nowrap}
+.tile-cover-wrap .coming-soon-tape{font-size:8px}
