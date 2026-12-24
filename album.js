@@ -886,7 +886,7 @@ window.ALBUM = [
   {
     "number": 3,
     "roman": "III",
-    "title": "Wallett, the Queen’s Jester",
+    "title": "The Queen’s Jester",
     "narrative": [
       "The final act brings together ambition, perseverance, humor, and the fleeting nature of performance.",
       "Behind the applause lie memories and sacrifices. Acrobats push toward impossible achievements, while the circus grows increasingly extravagant and surreal.",
