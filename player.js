@@ -5,8 +5,7 @@ const fmt=s=>Number.isFinite(s)?`${Math.floor(s/60)}:${String(Math.floor(s%60)).
 const players=[];const actPanels=[];
 const musicRoot=document.getElementById('music-players');
 const actShelf=el('nav','act-shelf');actShelf.setAttribute('aria-label','Browse the Acts');
-const shelfHeading=el('h3','act-shelf-heading','The Acts');
-const shelfGrid=el('div','act-shelf-grid');actShelf.append(shelfHeading,shelfGrid);musicRoot.append(actShelf);
+const shelfGrid=el('div','act-shelf-grid');actShelf.append(shelfGrid);musicRoot.append(actShelf);
 const recordingDate=value=>{if(!value)return '—';const d=new Date(value+'T12:00:00Z');return Number.isNaN(d.getTime())?'—':d.toLocaleDateString('en-US',{year:'numeric',month:'short',day:'numeric',timeZone:'UTC'})};
 window.ALBUM.forEach(act=>{
  const tile=el('a','act-tile');tile.href=`#music-act-${act.number}`;tile.setAttribute('aria-label',`Act ${act.roman}: ${act.title}`);tile.setAttribute('aria-current',act.number===1?'true':'false');if(act.number===1)tile.classList.add('selected');tile.onclick=event=>{event.preventDefault();actPanels.forEach(({pair,link})=>{const active=link===tile;pair.hidden=!active;link.classList.toggle('selected',active);link.setAttribute('aria-current',active?'true':'false')});const activePair=actPanels.find(({link})=>link===tile)?.pair;activePair?.scrollIntoView({behavior:'smooth',block:'start'});};
