@@ -468,3 +468,54 @@ body{padding-bottom:116px}
  #music-players>.act-music-row>.act-transport .prev,#music-players>.act-music-row>.act-transport .next{font-size:20px}
  #music-players>.act-music-row>.act-transport .time{font-size:10px}
 }
+
+
+/* Match the player and right detail pane proportions in the reference. */
+#music-players>.act-music-row{
+  grid-template-columns:minmax(0,1.5fr) minmax(320px,1fr);
+  grid-template-rows:auto minmax(0,1fr);
+  column-gap:16px;
+  row-gap:0;
+}
+#music-players>.act-music-row>.act-banner{
+  grid-column:1;
+  grid-row:1;
+  grid-template-columns:minmax(150px,22%) minmax(0,1fr);
+  gap:clamp(18px,2.5vw,34px);
+  padding:clamp(18px,2.5vw,32px);
+}
+#music-players>.act-music-row>.act-banner .act-banner-art{
+  max-width:245px;
+}
+#music-players>.act-music-row>.player{
+  grid-column:1;
+  grid-row:2;
+}
+#music-players>.act-music-row>.act{
+  grid-column:2;
+  grid-row:1 / span 2;
+  margin:0 0 18px;
+  align-self:stretch;
+}
+@media(max-width:760px){
+  #music-players>.act-music-row{
+    grid-template-columns:minmax(0,1fr);
+    grid-template-rows:auto auto auto;
+  }
+  #music-players>.act-music-row>.act-banner{
+    grid-column:1;
+    grid-row:1;
+    grid-template-columns:clamp(92px,24vw,160px) minmax(0,1fr);
+    gap:16px;
+    padding:16px;
+  }
+  #music-players>.act-music-row>.player{
+    grid-column:1;
+    grid-row:2;
+  }
+  #music-players>.act-music-row>.act{
+    grid-column:1;
+    grid-row:3;
+    margin:0 8px 14px;
+  }
+}
