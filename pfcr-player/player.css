@@ -170,3 +170,7 @@ header nav a[aria-current=page]{color:var(--accent)}
 .platform-icon svg{display:block;width:100%;height:100%;shape-rendering:geometricPrecision}
 a.platform-icon:hover{opacity:.8;transform:none}
 @media(max-width:760px){.platform-icon,.act-banner-copy .platform-icon{width:32px;height:32px;flex-basis:32px}.act-banner-copy .platform-bar{gap:8px}}
+
+/* Render the Spotify mark directly as a vector at the device pixel ratio. */
+.platform-icon{isolation:isolate;transform:none!important;filter:none!important;overflow:visible}
+.platform-icon svg{display:block;width:100%;height:100%;overflow:visible;shape-rendering:geometricPrecision;image-rendering:auto;transform:none!important;filter:none!important}
