@@ -323,3 +323,50 @@ header{max-width:1440px;padding-block:10px}.hero.brand-banner{padding-block:14px
 
 /* The act shelf is a full-width section; keep global header nav styling out of it. */
 .act-shelf{display:block}
+
+
+/* Album detail layout: act cover, playback bar, then a full width track table. */
+.act-music-row{grid-template-columns:minmax(0,1fr);align-items:stretch;gap:0;padding:0;overflow:hidden}
+.act-music-row>.act-banner{grid-column:1;grid-row:1;margin:0;border:0;border-radius:0;background:linear-gradient(155deg,#8c1720 0%,#54151b 48%,#211014 100%);padding:clamp(24px,4.5vw,64px)}
+.act-music-row .act-banner-art{width:min(27vw,310px);max-width:310px}
+.act-music-row .act-banner-copy h3{font-size:clamp(42px,6vw,88px);font-weight:bold;letter-spacing:-.035em}
+.act-music-row>.act-transport{grid-column:1;grid-row:2;padding:20px clamp(20px,4vw,48px);border:0;border-top:1px solid #ffffff12;border-bottom:1px solid #ffffff14;background:linear-gradient(180deg,#321317,#1a1011)}
+.act-music-row>.player{grid-column:1;grid-row:3;padding:8px clamp(20px,4vw,48px) 24px;border:0;background:#101010}
+.act-music-row .track-table-head{display:grid;grid-template-columns:48px minmax(0,1fr) minmax(150px,220px) 86px 24px;gap:10px;align-items:center;padding:15px 10px 12px;color:#aaa;font:14px/1.4 Arial,sans-serif;border-bottom:1px solid #ffffff20}
+.act-music-row .track-head-index{padding-left:4px}
+.act-music-row .track-head-action{font-size:0}
+.act-music-row .tracks{margin:0;padding:0;list-style:none}
+.act-music-row .tracks li{border:0;border-radius:4px}
+.act-music-row .tracks li:hover,.act-music-row .tracks li.active{background:#ffffff0d}
+.act-music-row .track-line{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;min-height:64px}
+.act-music-row .select-track{display:grid;grid-template-columns:48px minmax(0,1fr) minmax(150px,220px) 86px 24px;gap:10px;align-items:center;min-height:64px;padding:9px 10px;text-align:left}
+.act-music-row .select-track>span:first-child{grid-column:1;padding-left:4px;color:#aaa;font:15px Arial,sans-serif}
+.act-music-row .track-copy,.act-music-row .track-meta{display:contents}
+.act-music-row .track-copy>strong{grid-column:2;align-self:center;font-size:16px;line-height:1.4}
+.act-music-row .recording-date{grid-column:3;color:#aaa;font:13px/1.4 Arial,sans-serif}
+.act-music-row .track-length{grid-column:4;justify-self:end;color:#bbb;font:13px/1.4 Arial,sans-serif;white-space:nowrap}
+.act-music-row .select-track .track-chevron{grid-column:5;justify-self:end}
+.act-music-row .download{align-self:center;white-space:nowrap}
+.act-music-row>.act{grid-column:1;grid-row:4;margin:0 0 20px;padding:18px clamp(20px,4vw,48px);border:0;border-top:1px solid #302a2a;background:#151313}
+.act-music-row>.act .act-story-layout{margin:0}
+.act-music-row>.act .narrative{max-width:900px;color:#aaa}
+.act-music-row .act-lyric-view{grid-column:1;grid-row:4;margin:0 0 20px;padding:18px clamp(20px,4vw,48px);max-height:60vh}
+.act-music-row .act-transport .play{width:58px;height:58px;background:#c7a66a;color:#17100c;font-size:22px}
+.act-music-row .act-transport .controls{gap:18px;min-height:60px}
+.act-music-row .act-transport .now{font-size:16px}
+.act-music-row .act-transport .now small{font-size:12px}
+.act-music-row .act-transport .prev,.act-music-row .act-transport .next{font-size:25px}
+.act-music-row .act-transport .seek{margin-top:8px}
+@media(max-width:760px){
+ .act-music-row>.act-banner{padding:24px 18px}
+ .act-music-row .act-banner-art{width:min(52vw,220px)}
+ .act-music-row>.act-transport{padding:12px 16px}
+ .act-music-row>.player{padding:6px 12px 18px}
+ .act-music-row .track-table-head{grid-template-columns:32px minmax(0,1fr) 78px 20px;gap:6px;padding-inline:4px;font-size:12px}
+ .act-music-row .track-head-recording{display:none}
+ .act-music-row .select-track{grid-template-columns:32px minmax(0,1fr) 78px 20px;gap:6px;padding-inline:4px}
+ .act-music-row .recording-date{display:none}
+ .act-music-row .track-length{grid-column:3;font-size:12px}
+ .act-music-row .select-track .track-chevron{grid-column:4}
+ .act-music-row>.act{padding:16px}
+}
