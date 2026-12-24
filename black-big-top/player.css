@@ -114,3 +114,14 @@ header nav a[aria-current=page]{color:var(--accent)}
 .cover-play:disabled{background:#1ed76080;cursor:not-allowed;box-shadow:none}
 
 .cover-play-notice{font-size:12px;color:var(--muted);margin:8px 0 0}.cover-play-notice[hidden]{display:none}
+
+/* Reveal cover playback on hover and keyboard focus. Touch devices retain a visible control. */
+.cover-play{opacity:0;pointer-events:none;transition:opacity .16s ease}
+.album-cover:hover .cover-play,.album-cover:focus-within .cover-play{opacity:1;pointer-events:auto}
+@media(hover:none),(pointer:coarse){.cover-play{opacity:1;pointer-events:auto}}
+@media(prefers-reduced-motion:reduce){.cover-play{transition:none}}
+/* Keep the description visible and give the lyrics their own complete scroll area. */
+.act-lyric-view.has-lyrics{display:flex;flex-direction:column;max-height:none;min-height:0;overflow:visible}
+.act-lyric-view.has-lyrics>.eyebrow,.act-lyric-view.has-lyrics>h2,.act-lyric-view.has-lyrics>.detail-description{flex:none}
+.act-lyric-view .lyrics-scroll{display:block;flex:none;min-height:0;max-height:min(65vh,680px);max-height:min(65dvh,680px);overflow-y:auto;overflow-x:hidden;overscroll-behavior-y:contain;scroll-padding-block:14px;padding:14px 8px 16px 0;-webkit-overflow-scrolling:touch}
+.lyrics-scroll .song-lyrics h4{margin-top:0}
