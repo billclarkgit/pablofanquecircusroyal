@@ -140,113 +140,88 @@ window.ALBUM = [
         "recordingDateIsSample": true
       },
       {
-        "title": "The Life and Death of Cock Robin",
-        "file": "audio/act-1-03.mp3",
+        "title": "Amateur Gentlemen",
+        "file": "audio/act-1-06.mp3",
         "download": false,
-        "description": "A sparrow’s careless shot kills Cock Robin, and the creatures around him gather to prepare his funeral. Their shared mourning unfolds alongside the killer’s remorse, turning a familiar nursery tale into a dark reflection on irreversible harm.",
+        "description": "Clerks, tradesmen and mill workers dress up, drink and cheer their way through a rare evening at the circus. For a few hours they feel grand and invincible, before the train carries them back to work with a memory that will outlast the lights.",
         "lyrics": [
           {
-            "label": "Verse 1",
+            "label": "Chorus",
             "lines": [
-              "I read the paper, it was Tuesday last",
-              "Poor Cock Robin took an arrow in the chest",
-              "The Sparrow says he never meant no harm",
-              "Just practicing his aim in the farmer's barn"
-            ]
-          },
-          {
-            "label": "Pre-Chorus",
-            "lines": [
-              "The Fly was watching from the windowsill",
-              "Saw the feather fall, saw the red blood spill"
+              "Hey-ho, the amateur gentlemen ride",
+              "Down the cobbles to the Meadows tonight",
+              "One night a year we own this ground",
+              "Amateur gentlemen of the town",
+              "Raise a glass to the sawdust and wire",
+              "Amateur gentlemen, half-sober, all fire"
             ]
           },
           {
             "label": "Chorus",
             "lines": [
-              "All the birds of the air",
-              "Are crying in the rain",
-              "Sighing and a-sobbing",
-              "For Cock Robin again",
-              "Hey hey, poor Cock Robin",
-              "Hey hey, he's gone away"
+              "Hey-ho, the amateur gentlemen roar",
+              "Never seen flips like that before",
+              "Hearts in our throats and ale goin’ down",
+              "Amateur gentlemen of the town",
+              "For one splendid night we forget who we are",
+              "Amateur gentlemen under the stars"
             ]
           },
           {
-            "label": "Verse 2",
+            "label": "Verse",
             "lines": [
-              "The Beetle brings his needle, thread of silver grey",
-              "Sews a little shroud for the light of day",
-              "The Owl's got a shovel, digging in the dark",
-              "Says \"I'll make it proper, with a nice stone mark\""
-            ]
-          },
-          {
-            "label": "Pre-Chorus",
-            "lines": [
-              "The Dove is weeping, feathers turning black",
-              "Says \"Oh darling, now he won't come back\""
+              "Top hats tilted and tails draggin’ low",
+              "Silk waistcoats flashin’ in the gas-lamp glow",
+              "The clerk and the cooper, the butcher, the clerk",
+              "Leave the ledgers and cleavers when the sky goes dark",
+              "Pocket watches swingin’ like a drunkard’s prayer",
+              "Sixpence in the fist and grease in our hair"
             ]
           },
           {
             "label": "Chorus",
             "lines": [
-              "All the birds of the air",
-              "Are crying in the rain",
-              "Sighing and a-sobbing",
-              "For Cock Robin again",
-              "Hey hey, poor Cock Robin",
-              "Hey hey, he's gone away"
+              "Hey-ho, the amateur gentlemen ride",
+              "Crowd the benches with the wives by our side",
+              "Shillin’ in the pocket for Pablo’s charms",
+              "Amateur gentlemen safe in lovin’ arms",
+              "Mr. Kite sails high and the trampoline sings",
+              "We cheer like lords though we’re mill-town kings"
             ]
           },
           {
-            "label": "Middle",
+            "label": "Bridge",
             "lines": [
-              "You know...",
-              "The Sparrow's got a conscience now,",
-              "he says",
-              "\"I only wanted to see if the arrow would fly\"",
-              "But the sky don't answer",
-              "And the grave don't care",
-              "And the little red breast",
-              "Is just feathers in the air..."
+              "Tomorrow the whistle blows half-past five",
+              "Back to the looms, half-dead, half-alive",
+              "But tonight we’re immortals in a canvas dome",
+              "Laughin’ too loud just to feel less alone"
             ]
           },
           {
-            "label": "Verse 3",
+            "label": "Verse",
             "lines": [
-              "The Wren and the Kite, they lift the tiny box",
-              "Marching to the hole where the silence knocks",
-              "The Thrush sings one last psalm from a crooked bough",
-              "And the Bull swings the bell...",
-              "Toll...",
-              "Toll...",
-              "Toll..."
+              "When the final cannon cracks and the lanterns dim",
+              "We stagger to the station with a lurch and a grin",
+              "Train whistle wails like a lost lover’s call",
+              "Carries us home to the mills and the walls"
             ]
           },
           {
             "label": "Final Chorus",
             "lines": [
-              "All the birds of the air",
-              "All the birds of the air",
-              "All the birds of the air",
-              "Are falling, falling, falling...",
-              "Hey hey, poor Cock Robin",
-              "Hey hey... he's gone away",
-              "(Alas... poor Cock Robin... we knew him well...)"
-            ]
-          },
-          {
-            "label": "Outro",
-            "lines": [
-              "Turn the page...",
-              "Turn the page...",
-              "Nothing left but the grave...",
-              "Nothing left..."
+              "Hey-ho, the amateur gentlemen fade",
+              "Back to the grind, but the memory’s made",
+              "One splendid night burned into the crown",
+              "Of the amateur gentlemen of the town",
+              "Hey-ho, the amateur gentlemen of the town",
+              "Hey-ho, the amateur gentlemen of the town",
+              "Hey-ho, the amateur gentlemen of the town",
+              "Hey-ho, the amateur gentlemen of the town"
             ]
           }
         ],
-        "recorded": "2026-10-12",
+        "recorded": "2026-10-29",
         "recordingDateIsSample": true
       },
       {
@@ -412,88 +387,113 @@ window.ALBUM = [
         "recordingDateIsSample": true
       },
       {
-        "title": "Amateur Gentlemen",
-        "file": "audio/act-1-06.mp3",
+        "title": "The Life and Death of Cock Robin",
+        "file": "audio/act-1-03.mp3",
         "download": false,
-        "description": "Clerks, tradesmen and mill workers dress up, drink and cheer their way through a rare evening at the circus. For a few hours they feel grand and invincible, before the train carries them back to work with a memory that will outlast the lights.",
+        "description": "A sparrow’s careless shot kills Cock Robin, and the creatures around him gather to prepare his funeral. Their shared mourning unfolds alongside the killer’s remorse, turning a familiar nursery tale into a dark reflection on irreversible harm.",
         "lyrics": [
           {
-            "label": "Chorus",
+            "label": "Verse 1",
             "lines": [
-              "Hey-ho, the amateur gentlemen ride",
-              "Down the cobbles to the Meadows tonight",
-              "One night a year we own this ground",
-              "Amateur gentlemen of the town",
-              "Raise a glass to the sawdust and wire",
-              "Amateur gentlemen, half-sober, all fire"
+              "I read the paper, it was Tuesday last",
+              "Poor Cock Robin took an arrow in the chest",
+              "The Sparrow says he never meant no harm",
+              "Just practicing his aim in the farmer's barn"
+            ]
+          },
+          {
+            "label": "Pre-Chorus",
+            "lines": [
+              "The Fly was watching from the windowsill",
+              "Saw the feather fall, saw the red blood spill"
             ]
           },
           {
             "label": "Chorus",
             "lines": [
-              "Hey-ho, the amateur gentlemen roar",
-              "Never seen flips like that before",
-              "Hearts in our throats and ale goin’ down",
-              "Amateur gentlemen of the town",
-              "For one splendid night we forget who we are",
-              "Amateur gentlemen under the stars"
+              "All the birds of the air",
+              "Are crying in the rain",
+              "Sighing and a-sobbing",
+              "For Cock Robin again",
+              "Hey hey, poor Cock Robin",
+              "Hey hey, he's gone away"
             ]
           },
           {
-            "label": "Verse",
+            "label": "Verse 2",
             "lines": [
-              "Top hats tilted and tails draggin’ low",
-              "Silk waistcoats flashin’ in the gas-lamp glow",
-              "The clerk and the cooper, the butcher, the clerk",
-              "Leave the ledgers and cleavers when the sky goes dark",
-              "Pocket watches swingin’ like a drunkard’s prayer",
-              "Sixpence in the fist and grease in our hair"
+              "The Beetle brings his needle, thread of silver grey",
+              "Sews a little shroud for the light of day",
+              "The Owl's got a shovel, digging in the dark",
+              "Says \"I'll make it proper, with a nice stone mark\""
+            ]
+          },
+          {
+            "label": "Pre-Chorus",
+            "lines": [
+              "The Dove is weeping, feathers turning black",
+              "Says \"Oh darling, now he won't come back\""
             ]
           },
           {
             "label": "Chorus",
             "lines": [
-              "Hey-ho, the amateur gentlemen ride",
-              "Crowd the benches with the wives by our side",
-              "Shillin’ in the pocket for Pablo’s charms",
-              "Amateur gentlemen safe in lovin’ arms",
-              "Mr. Kite sails high and the trampoline sings",
-              "We cheer like lords though we’re mill-town kings"
+              "All the birds of the air",
+              "Are crying in the rain",
+              "Sighing and a-sobbing",
+              "For Cock Robin again",
+              "Hey hey, poor Cock Robin",
+              "Hey hey, he's gone away"
             ]
           },
           {
-            "label": "Bridge",
+            "label": "Middle",
             "lines": [
-              "Tomorrow the whistle blows half-past five",
-              "Back to the looms, half-dead, half-alive",
-              "But tonight we’re immortals in a canvas dome",
-              "Laughin’ too loud just to feel less alone"
+              "You know...",
+              "The Sparrow's got a conscience now,",
+              "he says",
+              "\"I only wanted to see if the arrow would fly\"",
+              "But the sky don't answer",
+              "And the grave don't care",
+              "And the little red breast",
+              "Is just feathers in the air..."
             ]
           },
           {
-            "label": "Verse",
+            "label": "Verse 3",
             "lines": [
-              "When the final cannon cracks and the lanterns dim",
-              "We stagger to the station with a lurch and a grin",
-              "Train whistle wails like a lost lover’s call",
-              "Carries us home to the mills and the walls"
+              "The Wren and the Kite, they lift the tiny box",
+              "Marching to the hole where the silence knocks",
+              "The Thrush sings one last psalm from a crooked bough",
+              "And the Bull swings the bell...",
+              "Toll...",
+              "Toll...",
+              "Toll..."
             ]
           },
           {
             "label": "Final Chorus",
             "lines": [
-              "Hey-ho, the amateur gentlemen fade",
-              "Back to the grind, but the memory’s made",
-              "One splendid night burned into the crown",
-              "Of the amateur gentlemen of the town",
-              "Hey-ho, the amateur gentlemen of the town",
-              "Hey-ho, the amateur gentlemen of the town",
-              "Hey-ho, the amateur gentlemen of the town",
-              "Hey-ho, the amateur gentlemen of the town"
+              "All the birds of the air",
+              "All the birds of the air",
+              "All the birds of the air",
+              "Are falling, falling, falling...",
+              "Hey hey, poor Cock Robin",
+              "Hey hey... he's gone away",
+              "(Alas... poor Cock Robin... we knew him well...)"
+            ]
+          },
+          {
+            "label": "Outro",
+            "lines": [
+              "Turn the page...",
+              "Turn the page...",
+              "Nothing left but the grave...",
+              "Nothing left..."
             ]
           }
         ],
-        "recorded": "2026-10-29",
+        "recorded": "2026-10-12",
         "recordingDateIsSample": true
       }
     ],
