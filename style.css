@@ -663,3 +663,40 @@ body:has(#music-players) header{padding-block:8px}
  #music-players .banner-cover-wrap{max-width:108px}
  .tile-cover-wrap .coming-soon-tape{font-size:8px;padding:2px 0}
 }
+
+/* The description remains stationary; lyrics scroll independently. */
+#music-players>.act-music-row>.act .act-lyric-view{
+ display:flex;
+ flex-direction:column;
+ max-height:none;
+ overflow:visible;
+ padding:0;
+}
+#music-players>.act-music-row>.act .act-lyric-view.has-lyrics{
+ max-height:max(300px,min(65vh,680px));
+}
+#music-players>.act-music-row>.act .act-lyric-view>.eyebrow,
+#music-players>.act-music-row>.act .act-lyric-view>h2,
+#music-players>.act-music-row>.act .act-lyric-view>.detail-description{
+ flex:0 0 auto;
+}
+#music-players>.act-music-row>.act .lyrics-scroll{
+ flex:1 1 auto;
+ min-height:0;
+ margin-top:14px;
+ padding:12px 8px 6px 0;
+ border-top:1px solid #ffffff1c;
+ overflow-x:hidden;
+ overflow-y:auto;
+ overscroll-behavior:contain;
+ scrollbar-width:thin;
+ scrollbar-color:var(--gold) transparent;
+}
+#music-players>.act-music-row>.act .lyrics-scroll>.song-lyrics{
+ margin:0;
+ border:0;
+ padding:0;
+}
+@media(max-width:760px){
+ #music-players>.act-music-row>.act .act-lyric-view.has-lyrics{max-height:max(300px,60vh)}
+}
