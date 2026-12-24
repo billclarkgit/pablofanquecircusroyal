@@ -44,3 +44,8 @@ header nav a[aria-current=page]{color:var(--accent)}
 .reading-title{margin-bottom:24px}
 .reading-title h1{font-size:clamp(30px,4vw,54px);letter-spacing:-.055em;line-height:1.05;margin:0;font-weight:650;color:var(--text)}
 .reading-body{max-width:1000px;margin-top:0}
+
+/* Match the player heading and its background on both reading pages. */
+.reading-title{margin-bottom:24px}
+.reading-title h1{font-size:clamp(30px,4vw,54px);letter-spacing:-.055em;line-height:1.05;margin:0;font-weight:650;color:var(--text)}
+.reading-title .subtitle{color:var(--muted);font-size:14px;margin:6px 0 0}
