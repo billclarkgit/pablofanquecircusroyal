@@ -317,3 +317,6 @@ header{max-width:1440px;padding-block:10px}.hero.brand-banner{padding-block:14px
 .act-tile-count{margin-top:5px;font:12px/1.4 Arial,sans-serif;color:var(--muted)}
 @media(max-width:760px){.act-shelf-grid{grid-template-columns:1fr;gap:9px}.act-tile{min-height:80px;padding:8px;gap:12px}.act-tile-art{width:64px;height:64px;flex-basis:64px}.act-tile-copy strong{font-size:18px}.act-shelf-heading{margin-bottom:10px}}
 @media(prefers-reduced-motion:reduce){.act-tile{transition:none}}
+
+/* Detailed act programmes span the shelf width. */
+#music-players>.act-music-row{grid-column:1/-1}
