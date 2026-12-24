@@ -157,3 +157,9 @@ header nav a[aria-current=page]{color:var(--accent)}
 .act-transport{grid-template-columns:minmax(130px,1fr) auto minmax(80px,1.5fr) auto;grid-template-areas:"now controls controls controls" "now start seek end"}
 .act-transport>.time-start{grid-area:start;justify-self:start}.act-transport>.time-end{grid-area:end}
 @media(max-width:760px){.act-transport{grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"now now now" "controls controls controls" "start seek end";gap:5px 8px;padding:7px 12px max(8px,env(safe-area-inset-bottom))}.act-transport>.seek{grid-area:seek}.act-transport .play{width:36px;height:36px}.now-art{width:32px;height:32px}.act-transport .controls{gap:18px}body{padding-bottom:160px}}
+
+/* Keep the platform badges in one horizontal row. */
+.platform-bar,.act-banner-copy .platform-bar{display:flex;flex-direction:row;flex-wrap:nowrap;align-items:center;justify-content:flex-end;gap:10px}
+.platform-icon{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;flex:0 0 24px}
+.platform-icon svg{display:block;width:100%;height:100%}
+.platform-label{white-space:nowrap;font-size:10px;color:var(--muted)}
