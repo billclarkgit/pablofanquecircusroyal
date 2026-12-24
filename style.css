@@ -320,3 +320,6 @@ header{max-width:1440px;padding-block:10px}.hero.brand-banner{padding-block:14px
 
 /* Detailed act programmes span the shelf width. */
 #music-players>.act-music-row{grid-column:1/-1}
+
+/* The act shelf is a full-width section; keep global header nav styling out of it. */
+.act-shelf{display:block}
