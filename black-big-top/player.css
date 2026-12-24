@@ -38,3 +38,9 @@ header nav a[aria-current=page]{color:var(--accent)}
 .reading-body .concept-closing{border-top:1px solid var(--line);padding-top:18px;margin-top:20px}
 .reading-body em{color:var(--text)}
 @media(max-width:760px){.act-banner{grid-template-columns:minmax(0,30%) minmax(0,1fr);gap:14px}.reading-hero{min-height:145px}}
+
+/* Reading page headings share the player's title treatment. */
+.reading-page{max-width:1540px;padding:clamp(20px,3vw,42px) clamp(16px,4vw,60px);margin:0 auto}
+.reading-title{margin-bottom:24px}
+.reading-title h1{font-size:clamp(30px,4vw,54px);letter-spacing:-.055em;line-height:1.05;margin:0;font-weight:650;color:var(--text)}
+.reading-body{max-width:1000px;margin-top:0}
