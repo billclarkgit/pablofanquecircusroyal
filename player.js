@@ -4,6 +4,72 @@ const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className
 const fmt=s=>Number.isFinite(s)?`${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,'0')}`:'--:--';
 const players=[];const actPanels=[];
 const musicRoot=document.getElementById('music-players');
+const paneDividers=[];
+const splitMin=34,splitMax=72,splitDefault=60;
+const clampSplit=value=>Math.max(splitMin,Math.min(splitMax,value));
+let splitPercent=splitDefault;
+try{const saved=localStorage.getItem('pfcr-pane-width');if(saved!==null&&Number.isFinite(Number(saved)))splitPercent=clampSplit(Number(saved))}catch{}
+function setPaneSplit(value,save=false){
+ splitPercent=clampSplit(value);
+ for(const {pair,divider} of paneDividers){
+  pair.style.setProperty('--left-pane',splitPercent.toFixed(2)+'%');
+  divider.setAttribute('aria-valuenow',String(Math.round(splitPercent)));
+  divider.setAttribute('aria-valuetext',Math.round(splitPercent)+'% left panel width');
+ }
+ if(save){try{localStorage.setItem('pfcr-pane-width',String(splitPercent))}catch{}}
+}
+function attachPaneDivider(pair,rightPanelId){
+ const divider=el('div','pane-divider');
+ divider.tabIndex=0;
+ divider.setAttribute('role','separator');
+ divider.setAttribute('aria-orientation','vertical');
+ divider.setAttribute('aria-label','Resize track list and description panels');
+ divider.setAttribute('aria-controls',rightPanelId);
+ divider.setAttribute('aria-valuemin',String(splitMin));
+ divider.setAttribute('aria-valuemax',String(splitMax));
+ divider.title='Drag to resize panels. Double-click to reset. Arrow keys also work.';
+ paneDividers.push({pair,divider});
+ setPaneSplit(splitPercent);
+ let pointer=null;
+ function change(event){
+  const box=pair.getBoundingClientRect();
+  if(box.width>0)setPaneSplit((event.clientX-box.left-pair.clientLeft-divider.offsetWidth/2)/pair.clientWidth*100);
+ }
+ function stop(){
+  if(pointer===null)return;
+  pointer=null;
+  divider.classList.remove('dragging');
+  document.body.classList.remove('resizing-panes');
+  setPaneSplit(splitPercent,true);
+ }
+ divider.addEventListener('pointerdown',event=>{
+  if(!event.isPrimary||event.button!==0)return;
+  event.preventDefault();
+  divider.focus({preventScroll:true});
+  pointer=event.pointerId;
+  divider.setPointerCapture(pointer);
+  divider.classList.add('dragging');
+  document.body.classList.add('resizing-panes');
+  change(event);
+ });
+ divider.addEventListener('pointermove',event=>{if(pointer===event.pointerId)change(event)});
+ divider.addEventListener('pointerup',event=>{if(pointer===event.pointerId){change(event);stop()}});
+ divider.addEventListener('pointercancel',stop);
+ divider.addEventListener('lostpointercapture',stop);
+ divider.addEventListener('dblclick',()=>setPaneSplit(splitDefault,true));
+ divider.addEventListener('keydown',event=>{
+  let next;
+  if(event.key==='ArrowLeft')next=splitPercent-3;
+  else if(event.key==='ArrowRight')next=splitPercent+3;
+  else if(event.key==='Home')next=splitMin;
+  else if(event.key==='End')next=splitMax;
+  else if(event.key==='Enter')next=splitDefault;
+  else return;
+  event.preventDefault();setPaneSplit(next,true);
+ });
+ return divider;
+}
+
 const actShelf=el('nav','act-shelf');actShelf.setAttribute('aria-label','Browse the Acts');
 const shelfGrid=el('div','act-shelf-grid');actShelf.append(shelfGrid);musicRoot.append(actShelf);
 const recordingDate=value=>{if(!value)return '—';const d=new Date(value+'T12:00:00Z');return Number.isNaN(d.getTime())?'—':d.toLocaleDateString('en-US',{year:'numeric',month:'short',day:'numeric',timeZone:'UTC'})};
@@ -33,6 +99,6 @@ window.ALBUM.forEach(act=>{
  play.onclick=()=>audio.paused?start():audio.pause();prev.onclick=()=>{choose(selected-1);start()};next.onclick=()=>{choose(selected+1);start()};
 
  audio.onplay=()=>{showDetails(selected,true);play.textContent='Ⅱ';play.setAttribute('aria-label','Pause recording');play.setAttribute('aria-pressed','true')};audio.onpause=()=>{play.textContent='▶';play.setAttribute('aria-label','Play recording');play.setAttribute('aria-pressed','false');if(!audio.error)status.textContent='Paused.'};audio.onloadedmetadata=()=>{duration.textContent=fmt(audio.duration);if(Number.isFinite(audio.duration)){act.tracks[selected].duration=audio.duration;rows[selected].trackLength.textContent=fmt(audio.duration)}seek.disabled=!Number.isFinite(audio.duration)};audio.ontimeupdate=()=>{elapsed.textContent=fmt(audio.currentTime);if(Number.isFinite(audio.duration)&&audio.duration>0)seek.value=audio.currentTime/audio.duration*100};seek.oninput=()=>{if(Number.isFinite(audio.duration))audio.currentTime=Number(seek.value)/100*audio.duration};audio.onerror=()=>{status.textContent='Recording not yet available. Please try another track.';seek.disabled=true};audio.onended=()=>{if(selected<act.tracks.length-1){choose(selected+1);start()}else{status.textContent='End of this act.';play.textContent='▶'}};
- players.push(audio);panel.append(tableHeader,list);const transport=el('div','act-transport');transport.append(controls,seek,times,status,audio);layout.append(narrative);section.append(layout,lyricView);panel.id=`music-act-${act.number}`;const pair=el('section','act-music-row');pair.id=`act-workspace-${act.number}`;pair.hidden=act.number!==1;pair.setAttribute('aria-labelledby',`${actLabel.id} ${actTitle.id}`);pair.append(info,panel,section,transport);actPanels.push({pair,link:tile});document.getElementById('music-players').append(pair);choose(Math.max(0,act.tracks.findIndex(track=>track.available)),false);showDetails(selected,false);
+ players.push(audio);panel.append(tableHeader,list);const transport=el('div','act-transport');transport.append(controls,seek,times,status,audio);layout.append(narrative);section.append(layout,lyricView);panel.id=`music-act-${act.number}`;const pair=el('section','act-music-row');pair.id=`act-workspace-${act.number}`;pair.hidden=act.number!==1;pair.setAttribute('aria-labelledby',`${actLabel.id} ${actTitle.id}`);pair.append(info,panel,section,attachPaneDivider(pair,section.id),transport);actPanels.push({pair,link:tile});document.getElementById('music-players').append(pair);choose(Math.max(0,act.tracks.findIndex(track=>track.available)),false);showDetails(selected,false);
 });
 })();
