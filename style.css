@@ -370,3 +370,23 @@ header{max-width:1440px;padding-block:10px}.hero.brand-banner{padding-block:14px
  .act-music-row .select-track .track-chevron{grid-column:4}
  .act-music-row>.act{padding:16px}
 }
+
+
+/* Put each track's recording note under its title, with duration aligned right. */
+.act-music-row .track-table-head{grid-template-columns:48px minmax(0,1fr) 86px 24px}
+.act-music-row .track-head-recording{display:none}
+.act-music-row .track-head-length{grid-column:3;justify-self:end}
+.act-music-row .track-head-action{grid-column:4}
+.act-music-row .select-track{grid-template-columns:48px minmax(0,1fr) 86px 24px;grid-template-rows:22px 18px;row-gap:2px}
+.act-music-row .select-track>span:first-child{grid-column:1;grid-row:1/3}
+.act-music-row .track-copy>strong{grid-column:2;grid-row:1}
+.act-music-row .recording-date{grid-column:2;grid-row:2}
+.act-music-row .track-length{grid-column:3;grid-row:1/3;align-self:center;justify-self:end}
+.act-music-row .select-track .track-chevron{grid-column:4;grid-row:1/3}
+@media(max-width:760px){
+ .act-music-row .track-table-head{grid-template-columns:32px minmax(0,1fr) 78px 20px}
+ .act-music-row .select-track{grid-template-columns:32px minmax(0,1fr) 78px 20px;grid-template-rows:22px 18px}
+ .act-music-row .recording-date{display:block;font-size:11px}
+ .act-music-row .track-length{grid-column:3;grid-row:1/3;align-self:center}
+ .act-music-row .select-track .track-chevron{grid-column:4;grid-row:1/3}
+}
