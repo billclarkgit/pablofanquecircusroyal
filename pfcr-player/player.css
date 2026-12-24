@@ -174,3 +174,10 @@ a.platform-icon:hover{opacity:.8;transform:none}
 /* Render the Spotify mark directly as a vector at the device pixel ratio. */
 .platform-icon{isolation:isolate;transform:none!important;filter:none!important;overflow:visible}
 .platform-icon svg{display:block;width:100%;height:100%;overflow:visible;shape-rendering:geometricPrecision;image-rendering:auto;transform:none!important;filter:none!important}
+
+/* Volume at the right of the transport, with extra space below the seek bar. */
+.act-transport{grid-template-columns:minmax(130px,1fr) auto minmax(80px,1.5fr) auto minmax(100px,1fr);grid-template-areas:"now controls controls controls volume" "now start seek end volume";row-gap:10px;padding-bottom:max(20px,env(safe-area-inset-bottom))}
+.volume-control{grid-area:volume;display:flex;align-items:center;justify-content:flex-end;gap:9px;min-width:0}
+.volume-icon{display:inline-flex;color:var(--muted);flex:none}.volume-icon svg{width:20px;height:20px;fill:currentColor}
+.volume-slider{width:clamp(60px,9vw,130px);min-width:0;accent-color:var(--accent);cursor:pointer}
+@media(max-width:760px){.act-transport{grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"now now volume" "controls controls controls" "start seek end";row-gap:8px;padding-bottom:max(16px,env(safe-area-inset-bottom))}.volume-slider{width:55px}.volume-control{gap:4px}.volume-icon svg{width:16px;height:16px}body{padding-bottom:180px}}
