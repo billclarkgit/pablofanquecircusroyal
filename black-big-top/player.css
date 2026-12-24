@@ -125,3 +125,10 @@ header nav a[aria-current=page]{color:var(--accent)}
 .act-lyric-view.has-lyrics>.eyebrow,.act-lyric-view.has-lyrics>h2,.act-lyric-view.has-lyrics>.detail-description{flex:none}
 .act-lyric-view .lyrics-scroll{display:block;flex:none;min-height:0;max-height:min(65vh,680px);max-height:min(65dvh,680px);overflow-y:auto;overflow-x:hidden;overscroll-behavior-y:contain;scroll-padding-block:14px;padding:14px 8px 16px 0;-webkit-overflow-scrolling:touch}
 .lyrics-scroll .song-lyrics h4{margin-top:0}
+
+/* Balance complete verses across two columns when the lyrics pane is wide. */
+@container (min-width: 560px) {
+ .lyrics-scroll .song-lyrics{columns:2;column-gap:32px;column-rule:1px solid var(--line);column-fill:balance}
+ .lyrics-scroll .song-lyrics h4{column-span:all}
+ .lyrics-scroll .lyric-stanza{break-inside:avoid;page-break-inside:avoid}
+}
