@@ -603,3 +603,37 @@ body:has(#music-players) header{padding-block:8px}
  #music-players>.act-music-row>.act{margin:0 8px 10px;padding:12px}
  #music-players>.act-music-row>.act-transport{gap:3px 8px;padding:6px 12px 8px}
 }
+
+/* Resizable split between the track list and the listening notes. */
+.pane-divider{display:none}
+@media(min-width:761px){
+ #music-players>.act-music-row{
+  grid-template-columns:minmax(0,var(--left-pane,60%)) 14px minmax(0,1fr);
+  column-gap:0;
+ }
+ #music-players>.act-music-row>.act{grid-column:3;grid-row:1 / span 2;min-width:0}
+ #music-players>.act-music-row>.pane-divider{
+  display:block;grid-column:2;grid-row:1 / span 2;align-self:stretch;
+  position:relative;min-width:0;margin:0 0 12px;padding:0;border:0;
+  cursor:col-resize;touch-action:none;user-select:none;outline-offset:-2px;
+ }
+ .pane-divider::before{
+  content:"";position:absolute;top:0;bottom:0;left:50%;width:1px;
+  transform:translateX(-50%);background:var(--line);
+ }
+ .pane-divider::after{
+  content:"";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  width:6px;height:32px;border-radius:5px;background:var(--gold);opacity:.65;
+ }
+ .pane-divider:hover::before,.pane-divider:focus-visible::before,.pane-divider.dragging::before{background:var(--gold);width:2px}
+ .pane-divider:hover::after,.pane-divider:focus-visible::after,.pane-divider.dragging::after{opacity:1}
+ body.resizing-panes,body.resizing-panes *{cursor:col-resize!important;user-select:none!important}
+ #music-players>.act-music-row>.act-banner{grid-template-columns:minmax(64px,min(34%,138px)) minmax(0,1fr)}
+ #music-players>.act-music-row>.act{container-type:inline-size}
+}
+@container (max-width:420px){
+ .act-lyric-view .song-lyrics{column-count:1}
+}
+@container (min-width:421px){
+ .act-lyric-view .song-lyrics{column-count:2;column-gap:20px}
+}
