@@ -92,3 +92,10 @@ header nav a[aria-current=page]{color:var(--accent)}
 /* Match the rendered Act label exactly, including its absolute tracking. */
 .act-tile-label,.album-cover-caption{font-family:Arial,Helvetica,sans-serif;font-size:9px;font-weight:400;letter-spacing:1.71px;font-style:normal;font-stretch:normal;font-variant:normal;font-kerning:auto;font-synthesis:none;text-transform:uppercase;text-shadow:none;-webkit-text-stroke:0;color:var(--accent)}
 .album-cover-caption{line-height:1.5;white-space:nowrap}
+
+/* Match the Act-card play indicator in the fixed transport. */
+.play{position:relative;display:grid;place-items:center;background:#1ed760;color:#080b0e;width:42px;height:42px;padding:0;font-size:0;box-shadow:0 2px 8px #0009}
+.play::before{content:"";display:block;width:0;height:0;border-top:6px solid transparent;border-bottom:6px solid transparent;border-left:10px solid #080b0e;transform:translateX(1px)}
+.play[aria-pressed="true"]::before{width:10px;height:12px;border:0;transform:none;background:linear-gradient(to right,#080b0e 0 3px,transparent 3px 7px,#080b0e 7px 10px)}
+.play:hover:not(:disabled){background:#28e568}
+@media(max-width:760px){.play{width:36px;height:36px}}
